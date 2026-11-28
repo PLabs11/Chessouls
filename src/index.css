@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Cinzel", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0b0c10;
+    color: #eceae4;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes floatUpFade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.92);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -6px) scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -34px) scale(0.96);
+  }
+}
+
+@keyframes mistDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(4px, -3px, 0);
+    opacity: 0.92;
+  }
+}
+
+.animate-float-up {
+  animation: floatUpFade 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-mist-drift {
+  animation: mistDrift 5s ease-in-out infinite;
+}
+
+.fog-gate-pattern {
+  background:
+    radial-gradient(circle at 30% 35%, rgba(148, 163, 184, 0.22) 0%, transparent 58%),
+    radial-gradient(circle at 75% 70%, rgba(100, 116, 139, 0.2) 0%, transparent 60%),
+    linear-gradient(135deg, rgba(15, 18, 25, 0.94), rgba(24, 28, 38, 0.92));
+}
+
+.mist-veil-pattern {
+  background:
+    radial-gradient(circle at 40% 50%, rgba(203, 213, 225, 0.24) 0%, rgba(30, 41, 59, 0.45) 65%, rgba(15, 23, 42, 0.75) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-up,
+  .animate-mist-drift {
+    animation: none !important;
+  }
+}

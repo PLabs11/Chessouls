@@ -1,0 +1,6 @@
+{
+  "name": "Crónicas del Crisol",
+  "description": "Juego online multijugador de fantasía y combates tácticos por turnos en tiempo real.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
